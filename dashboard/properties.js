@@ -14,13 +14,16 @@ for (const d of daily) {
 }
 for (const e of exports) if (stats.has(e.propertyId)) stats.get(e.propertyId).backups++;
 
+// Remember what's unchecked, so properties added later default to selected.
+const KEY = 'propsUnselected';
+const unselected = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
 const rows = props.filter((p) => p.lastExportAt).sort((a, b) => a.label.localeCompare(b.label));
-document.querySelector('#props').innerHTML = `<thead><tr><th><input type="checkbox" id="sel-all" checked aria-label="Select all"></th><th>Property</th><th>Type</th><th class="num">Days saved</th><th>Data range</th><th class="num">Backups</th><th>Last backup</th><th>Status</th></tr></thead><tbody>` +
+document.querySelector('#props').innerHTML = `<thead><tr><th><input type="checkbox" id="sel-all" aria-label="Select all"></th><th>Property</th><th>Type</th><th class="num">Days saved</th><th>Data range</th><th class="num">Backups</th><th>Last backup</th><th>Status</th></tr></thead><tbody>` +
   (rows.map((p) => {
     const s = stats.get(p.id) ?? { days: 0, backups: 0 };
     const due = Date.parse(p.lastExportAt) + settings.intervalDays * DAY <= Date.now();
     return `<tr data-id="${esc(p.id)}" tabindex="0">
-      <td><input type="checkbox" data-sel="${esc(p.id)}" checked aria-label="Select ${esc(p.label)}"></td><td>${esc(p.label)}</td><td>${p.id.startsWith('sc-domain:') ? 'Domain' : 'URL prefix'}</td>
+      <td><input type="checkbox" data-sel="${esc(p.id)}" ${unselected.has(p.id) ? '' : 'checked'} aria-label="Select ${esc(p.label)}"></td><td>${esc(p.label)}</td><td>${p.id.startsWith('sc-domain:') ? 'Domain' : 'URL prefix'}</td>
       <td class="num">${s.days}</td><td>${s.days ? `${day(s.min)} → ${day(s.max)}` : '–'}</td><td class="num">${s.backups}</td>
       <td>${new Date(p.lastExportAt).toLocaleDateString()}</td>
       <td>${due ? '<span class="tag tag--accent">Due</span>' : '<span class="tag">Saved</span>'}</td></tr>`;
@@ -31,7 +34,14 @@ document.querySelector('#props').addEventListener('click', (e) => e.target.close
 document.querySelector('#props').addEventListener('keydown', (e) => e.key === 'Enter' && !e.target.closest('input') && open(e.target.closest('tr')));
 
 const boxes = () => [...document.querySelectorAll('[data-sel]')];
-document.querySelector('#sel-all').addEventListener('change', (e) => boxes().forEach((c) => (c.checked = e.target.checked)));
+const selAll = document.querySelector('#sel-all');
+const sync = () => {
+  localStorage.setItem(KEY, JSON.stringify(boxes().filter((c) => !c.checked).map((c) => c.dataset.sel)));
+  selAll.checked = boxes().every((c) => c.checked);
+};
+document.querySelector('#props').addEventListener('change', (e) => { if (e.target.dataset.sel) sync(); });
+sync();
+selAll.addEventListener('change', (e) => { boxes().forEach((c) => (c.checked = e.target.checked)); sync(); });
 document.querySelector('#dl-zip').addEventListener('click', async () => {
   const ids = boxes().filter((c) => c.checked).map((c) => c.dataset.sel);
   const flash = document.querySelector('#flash');

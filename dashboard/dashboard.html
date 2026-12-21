@@ -15,6 +15,7 @@
     <div class="container topbar__inner">
       <a class="wordmark" href="#">CrawlVault<span>.</span><small class="byline">by The SEO Central</small></a>
       <div class="topbar__actions">
+        <a class="btn btn--outline" href="properties.html">All properties</a>
         <label class="visually-hidden" for="property">Property</label>
         <select id="property" class="select"></select>
         <button class="btn btn--primary" id="backup-now">Back up now</button>
@@ -105,6 +106,7 @@
           <label class="field">Back up every
             <input id="interval" class="input input--sm" type="number" min="1" max="85"> days
           </label>
+          <p class="meta">Applies to every property.</p>
           <label class="check"><input type="checkbox" id="auto-backup"> Back up automatically when due (no reminder, just a “saved” notification)</label>
           <p class="meta">Google keeps 90 days, so anything under ~80 days loses nothing. 21 days is a safe default.</p>
         </div>
