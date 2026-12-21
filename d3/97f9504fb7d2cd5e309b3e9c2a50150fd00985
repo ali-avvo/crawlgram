@@ -1,0 +1,37 @@
+lib/export.js
+  s_a6f3684f42d5a3::t_e2a8bc81a2b2d6 1-26
+dashboard/dashboard.js
+  s_a6f3684f42d5a3::t_e2a8bc81a2b2d6 3,413
+  s_a6f3684f42d5a3::t_a4c210e7fdb29d 236,344,409-412,414
+dashboard/properties.html
+  s_a6f3684f42d5a3::t_e2a8bc81a2b2d6 15,21
+  s_a6f3684f42d5a3::t_be707b66bf78ba 1-14,16-20,22-27
+popup/popup.html
+  s_a6f3684f42d5a3::t_be707b66bf78ba 66
+dashboard/properties.js
+  s_a6f3684f42d5a3::t_e2a8bc81a2b2d6 2,18,23,27,30-40
+  s_a6f3684f42d5a3::t_be707b66bf78ba 1,3-17,19-22,24-26,28-29
+lib/zip.js
+  s_a6f3684f42d5a3::t_a4c210e7fdb29d 54-91
+dashboard/dashboard.html
+  s_a6f3684f42d5a3::t_a4c210e7fdb29d 113,116
+popup/popup.js
+  s_a6f3684f42d5a3::t_a422c58e5a460c 9-10,63,65,68,77-88,153
+  s_a6f3684f42d5a3::t_be707b66bf78ba 157
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "d397f9504fb7d2cd5e309b3e9c2a50150fd00985",
+  "prompts": {},
+  "sessions": {
+    "s_a6f3684f42d5a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0fe8ffb4-8f55-417d-bd60-2e17b5bf08b5",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Ali Rizvi <arizvi@avvo.com>"
+    }
+  }
+}
