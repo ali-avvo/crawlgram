@@ -1,0 +1,22 @@
+dashboard/dashboard.html
+  s_a6f3684f42d5a3::t_d0ce5c56019fe0 109
+  s_a6f3684f42d5a3::t_8988a64b19e15a 18
+dashboard/properties.js
+  s_a6f3684f42d5a3::t_82c33e1c839f8e 17-19,21,26,37-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "ec4a85c2eb32a09568465e8598ded862a0a50859",
+  "prompts": {},
+  "sessions": {
+    "s_a6f3684f42d5a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0fe8ffb4-8f55-417d-bd60-2e17b5bf08b5",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Ali Rizvi <arizvi@avvo.com>"
+    }
+  }
+}
