@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>CrawlVault – All properties</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="wordmark" href="dashboard.html">CrawlVault<span>.</span><small class="byline">by The SEO Central</small></a>
+      <div class="topbar__actions"><button class="btn btn--primary" id="dl-zip" title="One folder per selected property, full date range">Download selected (zip)</button> <a class="btn btn--outline" href="dashboard.html">Dashboard</a></div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="section">
+      <p class="kicker">All backed-up properties</p>
+      <div id="flash" class="flash" role="status" hidden></div>
+      <div class="card"><div class="table-wrap"><table class="table table--click" id="props"></table></div></div>
+    </section>
+  </main>
+  <script type="module" src="properties.js"></script>
+</body>
+</html>

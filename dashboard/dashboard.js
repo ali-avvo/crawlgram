@@ -1,5 +1,6 @@
 import { getAll, deleteProperty, dumpAll, restoreAll } from '../lib/db.js';
 import { ingestExport } from '../lib/ingest.js';
+import { buildPropertiesZip } from '../lib/export.js';
 import { getSettings, DEFAULT_SETTINGS, DAY } from '../lib/shared.js';
 
 const isExtension = typeof chrome !== 'undefined' && !!chrome.runtime?.id;
@@ -232,7 +233,7 @@ function renderHistory(exports) {
 }
 
 function renderPropList(props) {
-  $('#prop-list').innerHTML = props.map((p) => `<li><span>${esc(p.id)}</span>
+  $('#prop-list').innerHTML = props.map((p) => `<li><label class="check"><input type="checkbox" data-sel="${esc(p.id)}"> ${esc(p.id)}</label>
     <span class="btn-row" style="margin:0"><button class="btn btn--outline btn--sm" data-save="${esc(p.id)}">Back up</button>
     <button class="btn btn--outline btn--sm" data-remove="${esc(p.id)}">Remove</button></span></li>`).join('') || '<li class="meta">No properties backed up yet.</li>';
 }
@@ -340,7 +341,7 @@ function flash(text, isError = false) {
 }
 
 function download(name, content, type) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
+  const url = URL.createObjectURL(content instanceof Blob ? content : new Blob([content], { type }));
   Object.assign(document.createElement('a'), { href: url, download: name }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -405,6 +406,12 @@ function normalizeProperty(v) {
   return `sc-domain:${v.replace(/\/.*$/, '').toLowerCase()}`;
 }
 
+$('#sel-all').addEventListener('change', (e) => $('#prop-list').querySelectorAll('[data-sel]').forEach((c) => (c.checked = e.target.checked)));
+$('#dl-zip').addEventListener('click', async () => {
+  const ids = [...$('#prop-list').querySelectorAll('[data-sel]:checked')].map((c) => c.dataset.sel);
+  if (!ids.length) return flash('Select at least one property.', true);
+  download(`crawlvault-${isoDate(new Date())}.zip`, await buildPropertiesZip(ids), 'application/zip');
+});
 $('#dl-backup').addEventListener('click', async () => download(`crawlvault-backup-${isoDate(new Date())}.json`, JSON.stringify(await dumpAll()), 'application/json'));
 $('#dl-csv').addEventListener('click', () => {
   if (!cache) return flash('No property selected.', true);

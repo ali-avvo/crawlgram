@@ -6,6 +6,8 @@ const $ = (s) => document.querySelector(s);
 const send = (msg) => chrome.runtime.sendMessage(msg);
 let windowId = null;
 let selectedId = null;
+const ALL = '__all__';
+let allRootIds = [];
 let listError = null;
 
 chrome.windows?.getCurrent().then((w) => (windowId = w.id)).catch(() => {});
@@ -58,10 +60,12 @@ function renderSelect(roots, trackedById, remembered) {
   const domain = roots.filter((p) => p.id.startsWith('sc-domain:'));
   const prefix = roots.filter((p) => !p.id.startsWith('sc-domain:'));
   const opt = (p) => `<option value="${esc(p.id)}">${esc(p.label)}${trackedById.get(p.id)?.lastExportAt ? '' : ' · not backed up'}</option>`;
+  allRootIds = roots.map((p) => p.id);
   sel.innerHTML = '<option value="">Select a property…</option>'
+    + (roots.length > 1 ? `<option value="${ALL}">All properties (${roots.length})</option>` : '')
     + (domain.length ? `<optgroup label="Domain properties">${domain.map(opt).join('')}</optgroup>` : '')
     + (prefix.length ? `<optgroup label="URL-prefix properties">${prefix.map(opt).join('')}</optgroup>` : '');
-  selectedId = [selectedId, remembered].find((id) => id && roots.some((p) => p.id === id)) || (roots.length === 1 ? roots[0].id : '');
+  selectedId = [selectedId, remembered].find((id) => id && (id === ALL && roots.length > 1 || roots.some((p) => p.id === id))) || (roots.length === 1 ? roots[0].id : '');
   sel.value = selectedId || '';
 }
 
@@ -69,6 +73,18 @@ async function renderSelected(trackedById, settings, run) {
   $('#interval-days').textContent = settings.intervalDays;
   $('#selected').hidden = !selectedId;
   if (!selectedId) return;
+
+  if (selectedId === ALL) { // bulk mode: no per-property stats
+    $('#sel-label').textContent = `All ${allRootIds.length} properties`;
+    $('#sel-meta').textContent = 'Backs up every property listed, one after another';
+    $('#sel-tag').innerHTML = '';
+    $('#view').hidden = true;
+    $('#sel-spark').innerHTML = '';
+    $('#run-status').className = 'p-note'; $('#run-status').textContent = '';
+    $('#backup').disabled = !!run?.running;
+    $('#backup').textContent = run?.running ? `Backing up… (${run.done}/${run.total})` : 'Back up all properties';
+    return;
+  }
 
   const t = trackedById.get(selectedId);
   const daily = (await getAll('daily', 'propertyId', selectedId)).sort((a, b) => a.date.localeCompare(b.date));
@@ -134,10 +150,11 @@ $('#prop-select').addEventListener('change', async (e) => {
   await chrome.storage.local.set({ popupSelected: selectedId });
   load();
 });
-$('#backup').addEventListener('click', () => startBackup([selectedId]));
+$('#backup').addEventListener('click', () => startBackup(selectedId === ALL ? allRootIds : [selectedId]));
 $('#view').addEventListener('click', () => openTab(selectedId));
 $('#open-tab').addEventListener('click', () => openTab(selectedId));
 $('#open-side').addEventListener('click', () => openSide(selectedId));
+$('#all-props').addEventListener('click', () => { chrome.tabs.create({ url: chrome.runtime.getURL('dashboard/properties.html') }); window.close(); });
 $('#refresh-list').addEventListener('click', refreshList);
 
 $('#saved').addEventListener('click', (e) => {

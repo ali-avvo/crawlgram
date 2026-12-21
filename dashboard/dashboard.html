@@ -110,8 +110,10 @@
         </div>
         <div class="card pad">
           <h3>Properties &amp; data</h3>
+          <label class="check"><input type="checkbox" id="sel-all"> Select all</label>
           <ul class="prop-list" id="prop-list"></ul>
           <div class="btn-row">
+            <button class="btn btn--outline" id="dl-zip" title="One folder per selected property, with daily, breakdown and backup-history CSVs">Download selected (zip)</button>
             <button class="btn btn--outline" id="dl-csv">Download CSV (selected range)</button>
             <button class="btn btn--outline" id="dl-backup">Backup (JSON)</button>
             <button class="btn btn--outline" id="restore-btn">Restore backup</button>
